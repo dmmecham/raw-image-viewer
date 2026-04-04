@@ -34,7 +34,6 @@ widthInput.addEventListener('change', (event) => {
 viewButton.addEventListener('click', loadFile);
 
 function updateViewButton() {
-  console.log({ bitDepth, height, width, selectedFile });
   viewButton.disabled = !(width > 0 && height > 0 && selectedFile);
 }
 
@@ -52,10 +51,10 @@ function loadFile() {
     const numBytes = height * width * bytesForBitDepth[bitDepth];
     if (bytes.length === numBytes) {
       switch (bitDepth) {
-        case "1G":
+        case "1B":
           renderBinary(bytes, width, height);
           break;
-        case "1G":
+        case "8G":
           renderGrayscale(bytes, width, height);
           break;
         case "24RGB":
@@ -97,7 +96,6 @@ function renderRGB(data, width, height) {
 }
 
 function renderGrayscale(data, width, height) {
-  console.log("gray")
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
 

@@ -17,6 +17,8 @@ const viewButton = document.getElementById('viewButton');
 
 fileInput.addEventListener('change', (event) => {
   selectedFile = event.target.files[0];
+  // Reset the file so selecting the "same" file (i.e., a file that needs to be reloaded) will work.
+  event.target.value = '';
   updateViewButton();
 });
 bitDepthInput.addEventListener('input', (event) => {
